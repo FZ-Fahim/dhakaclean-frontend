@@ -163,7 +163,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} DhakaClean. All rights reserved.</p>
+          <p>© 2026 DhakaClean. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-slate-300 transition">
               Privacy Policy
