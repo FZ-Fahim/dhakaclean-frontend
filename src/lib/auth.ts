@@ -10,7 +10,10 @@ const db = client.db();
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
   secret: process.env.BETTER_AUTH_SECRET || "dhakaclean-dev-secret-change-in-production-32chars",
-  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  baseURL: (process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(
+    /\/+$/,
+    ""
+  ),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
