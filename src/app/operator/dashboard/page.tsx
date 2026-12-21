@@ -109,7 +109,7 @@ export default function OperatorDashboardPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.charts.wasteByCategory}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                     <XAxis dataKey="category" fontSize={11} />
                     <YAxis fontSize={12} />
                     <Tooltip />

@@ -142,7 +142,7 @@ export default function AdminDashboardPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.charts.monthlyRequests}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                     <XAxis dataKey="month" fontSize={12} />
                     <YAxis fontSize={12} />
                     <Tooltip />
@@ -160,7 +160,7 @@ export default function AdminDashboardPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.charts.monthlyRevenue}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                     <XAxis dataKey="month" fontSize={12} />
                     <YAxis fontSize={12} />
                     <Tooltip />
@@ -183,7 +183,7 @@ export default function AdminDashboardPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.charts.wasteByCategory}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                     <XAxis dataKey="category" fontSize={11} />
                     <YAxis fontSize={12} />
                     <Tooltip />
