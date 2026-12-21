@@ -19,7 +19,7 @@ function PaymentResultContent() {
           <CheckCircle2 className="h-14 w-14 text-emerald-600 mx-auto" />
           <h2 className="text-2xl font-bold text-slate-900">Payment Verified!</h2>
           <p className="text-sm text-slate-600">
-            Your SSLCommerz payment was verified on our server. Transaction ID:{" "}
+            Your Stripe payment was verified on our server. Transaction ID:{" "}
             <strong className="font-mono">{tranId}</strong>
           </p>
         </>

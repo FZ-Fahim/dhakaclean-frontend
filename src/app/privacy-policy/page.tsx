@@ -8,8 +8,8 @@ export default function PrivacyPolicyPage() {
         collect, and process your recycling requests.
       </p>
       <p className="text-sm text-slate-600 leading-relaxed">
-        Payment transactions are processed securely via SSLCommerz. We never store
-        your card or mobile banking PINs on our servers.
+        Payment transactions are processed securely via Stripe. We never store
+        your card details on our servers.
       </p>
     </div>
   );
