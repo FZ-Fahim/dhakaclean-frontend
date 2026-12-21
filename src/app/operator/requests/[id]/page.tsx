@@ -103,12 +103,15 @@ export default function OperatorRequestManagePage() {
     }
   };
 
-  const previewFinalFee = request
+  const rawPreviewFee = request
     ? request.items.reduce(
         (sum, item, idx) => sum + (actualWeights[idx] || 0) * item.unitPrice,
         0
       )
     : 0;
+  const MIN_COLLECTION_FEE_BDT = 75;
+  const previewFinalFee =
+    rawPreviewFee > 0 ? Math.max(rawPreviewFee, MIN_COLLECTION_FEE_BDT) : 0;
 
   return (
     <DashboardShell role="operator" title="Manage Pickup & Collection">
@@ -281,7 +284,14 @@ export default function OperatorRequestManagePage() {
                 </div>
 
                 <div className="rounded-xl bg-emerald-50 px-4 py-3 flex items-center justify-between text-sm font-bold text-emerald-900">
-                  <span>Calculated Final Fee Preview</span>
+                  <span>
+                    Calculated Final Fee Preview
+                    {rawPreviewFee > 0 && rawPreviewFee < MIN_COLLECTION_FEE_BDT && (
+                      <span className="ml-1.5 text-xs font-medium text-emerald-700">
+                        (Min. ৳{MIN_COLLECTION_FEE_BDT} applied)
+                      </span>
+                    )}
+                  </span>
                   <span>{formatBDT(previewFinalFee)}</span>
                 </div>
 
