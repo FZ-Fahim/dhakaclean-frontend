@@ -15,6 +15,7 @@ import {
 import { useSession, signOut } from "@/lib/auth-client";
 import { getDashboardRoute } from "@/lib/roles";
 import { clearTokenCache } from "@/lib/api";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -84,6 +85,7 @@ export function Navbar() {
 
         {/* Auth / Profile Actions */}
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           {isPending ? (
             <div className="h-9 w-32 animate-pulse rounded-xl bg-slate-100" />
           ) : user ? (
@@ -159,15 +161,18 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((o) => !o)}
-          className="md:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100"
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        {/* Mobile Theme & Menu Buttons */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((o) => !o)}
+            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
