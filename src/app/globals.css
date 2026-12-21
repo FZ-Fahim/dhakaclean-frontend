@@ -2,8 +2,11 @@
 
 :root {
   color-scheme: light;
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f5f2eb;
+  --foreground: #111c18;
+  --pine: #133a2a;
+  --terracotta: #c4552d;
+  --border-stone: #ddd8ce;
 }
 
 @theme inline {
@@ -26,7 +29,7 @@
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   select,
   textarea {
-    color: #0f172a;
+    color: #111c18;
     background-color: #ffffff;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
@@ -41,8 +44,8 @@
   select:focus,
   textarea:focus {
     outline: none;
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    border-color: #133a2a;
+    box-shadow: 0 0 0 3px rgba(19, 58, 42, 0.15);
   }
 
   button:not(:disabled),

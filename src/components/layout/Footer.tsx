@@ -3,17 +3,17 @@ import { Recycle, Mail, Phone, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#111C18] text-[#B8CEC4] border-t border-[#1F2F28]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#133A2A] border border-white/10 text-[#F5F2EB]">
                 <Recycle className="h-5 w-5" />
               </div>
-              <span className="text-lg font-bold text-white">
-                Dhaka<span className="text-emerald-400">Clean</span>
+              <span className="text-lg font-bold text-[#F5F2EB]">
+                Dhaka<span className="text-[#E38B67]">Clean</span>
               </span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">

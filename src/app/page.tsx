@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   ClipboardList,
   CreditCard,
@@ -13,7 +14,6 @@ import {
   Recycle,
   Scale,
   ShieldCheck,
-  Sparkles,
   Truck,
   UserCheck,
 } from "lucide-react";
@@ -57,21 +57,25 @@ const steps = [
 
 const benefits = [
   {
+    num: "01",
     title: "Verified Dhaka Collectors",
     desc: "Trained, background-checked operators serving residential & commercial zones across DNCC and DSCC.",
     icon: ShieldCheck,
   },
   {
+    num: "02",
     title: "Transparent Per-KG Pricing",
     desc: "No guesswork. Final fees are computed strictly from actual weighed quantities at your doorstep.",
     icon: Scale,
   },
   {
+    num: "03",
     title: "Secure SSLCommerz Payments",
     desc: "Pay seamlessly using bKash, Nagad, cards, or net banking with instant server-side verification.",
     icon: CreditCard,
   },
   {
+    num: "04",
     title: "Measurable Eco Impact",
     desc: "Track exactly how many kilograms of your waste were diverted from landfills and recycled.",
     icon: Leaf,
@@ -118,99 +122,134 @@ export default function HomePage() {
   const pickupHref = session?.user ? "/dashboard/request-pickup" : "/login";
 
   return (
-    <div className="overflow-x-hidden">
-      {/* Section 1: Hero Section */}
-      <section className="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-800/70 border border-emerald-700/60 px-4 py-1.5 text-xs font-semibold text-emerald-200">
-              <MapPin className="h-3.5 w-3.5 text-emerald-400" />
-              Serving Dhaka North &amp; South City Zones
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-              Smart Waste Collection &amp;{" "}
-              <span className="text-emerald-400">Recycling</span> for Dhaka
-            </h1>
-            <p className="text-base sm:text-lg text-emerald-100/90 max-w-xl leading-relaxed">
-              Schedule doorstep waste pickups for your home or office in minutes.
-              We weigh transparently, collect responsibly, and route recyclables
-              to Dhaka&apos;s circular recovery hubs.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href={pickupHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3.5 text-sm shadow-lg shadow-emerald-950/30 transition"
-              >
-                Request Waste Pickup
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 text-sm backdrop-blur transition"
-              >
-                Explore Services
-              </Link>
-            </div>
-          </motion.div>
+    <div className="overflow-x-hidden bg-[#F5F2EB] text-[#111C18]">
+      {/* Section 1: Asymmetric Editorial Civic Hero */}
+      <section className="border-b border-[#DDD8CE]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="lg:col-span-7 space-y-6"
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DDD8CE] bg-white px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#133A2A]">
+                <span className="h-2 w-2 rounded-full bg-[#C4552D]" />
+                Dhaka North &amp; South Civic Recovery
+              </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="relative"
-          >
-            <div className="overflow-hidden rounded-3xl border border-emerald-700/50 shadow-2xl">
-              <img
-                src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80"
-                alt="DhakaClean Smart Waste Collection and Recycling"
-                className="h-[340px] sm:h-[420px] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 left-6 right-6 sm:right-auto sm:w-72 rounded-2xl bg-white p-4 text-slate-900 shadow-xl border border-emerald-100">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                  <Sparkles className="h-5 w-5" />
-                </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#111C18] leading-[1.08]">
+                Doorstep Waste Collection,{" "}
+                <span className="text-[#133A2A] underline decoration-[#C4552D]/60 decoration-2 underline-offset-8">
+                  Weighed &amp; Routed
+                </span>{" "}
+                for Dhaka.
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#4A5550] max-w-xl leading-relaxed">
+                Schedule household or commercial pickups in minutes. Verified
+                local operators weigh each stream transparently at your gate and
+                route recyclables to Dhaka&apos;s recovery hubs.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <Link
+                  href={pickupHref}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#133A2A] hover:bg-[#0E2B1F] text-[#F5F2EB] font-semibold px-6 py-3.5 text-sm transition"
+                >
+                  Request Waste Pickup
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#C9C3B8] bg-white hover:border-[#133A2A] text-[#111C18] font-semibold px-6 py-3.5 text-sm transition"
+                >
+                  Explore Services
+                </Link>
+              </div>
+
+              {/* Anchored Telemetry Strip */}
+              <div className="grid grid-cols-3 gap-4 pt-6 mt-4 border-t border-[#DDD8CE]">
                 <div>
-                  <p className="text-xs font-medium text-slate-500">
-                    Active Dhaka Coverage
+                  <p className="font-mono text-2xl sm:text-3xl font-bold text-[#133A2A]">
+                    {stats.activeAreas}+
                   </p>
-                  <p className="text-base font-bold text-slate-900">
-                    {stats.activeAreas}+ Zones &amp; {stats.activeCategories} Categories
+                  <p className="text-xs font-medium text-[#5C6762] mt-0.5">
+                    Dhaka Zones
+                  </p>
+                </div>
+                <div className="border-l border-[#DDD8CE] pl-4">
+                  <p className="font-mono text-2xl sm:text-3xl font-bold text-[#133A2A]">
+                    {stats.activeCategories}
+                  </p>
+                  <p className="text-xs font-medium text-[#5C6762] mt-0.5">
+                    Waste Streams
+                  </p>
+                </div>
+                <div className="border-l border-[#DDD8CE] pl-4">
+                  <p className="font-mono text-2xl sm:text-3xl font-bold text-[#C4552D]">
+                    {stats.totalRecycledKg} kg
+                  </p>
+                  <p className="text-xs font-medium text-[#5C6762] mt-0.5">
+                    Verified Recycled
                   </p>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+
+            {/* Framed Architectural Image */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="lg:col-span-5"
+            >
+              <div className="rounded-2xl border border-[#DDD8CE] bg-white p-2.5 shadow-sm">
+                <div className="overflow-hidden rounded-xl bg-[#EAE6DC]">
+                  <img
+                    src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80"
+                    alt="DhakaClean Smart Waste Collection and Recycling"
+                    className="h-[340px] sm:h-[410px] w-full object-cover"
+                  />
+                </div>
+                <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[#133A2A] px-4 py-3 text-[#F5F2EB]">
+                  <div className="flex items-center gap-2.5">
+                    <MapPin className="h-4 w-4 text-[#E38B67] shrink-0" />
+                    <span className="text-xs font-medium">
+                      DNCC &amp; DSCC Doorstep Fleet
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#B8CEC4]">
+                    Live Weighing
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Section 2: Dynamic Waste Categories */}
+      {/* Section 2: Accepted Materials Pricing Matrix */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#DDD8CE] mb-10">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C4552D]">
               Accepted Materials
             </span>
-            <h2 className="text-3xl font-bold text-slate-900 mt-1">
+            <h2 className="text-3xl font-bold tracking-tight text-[#111C18] mt-1.5">
               Waste Categories We Collect
             </h2>
-            <p className="text-sm text-slate-600 mt-2 max-w-2xl">
+            <p className="text-sm text-[#4A5550] mt-2 max-w-2xl">
               Live categories managed directly by our Dhaka operations team with
               transparent per-kilogram collection pricing.
             </p>
           </div>
           <Link
             href="/waste-categories"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C9C3B8] bg-white px-4 py-2 text-xs font-semibold text-[#133A2A] hover:border-[#133A2A] transition shrink-0"
           >
             View All Categories
-            <ArrowRight className="h-4 w-4" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -221,7 +260,7 @@ export default function HomePage() {
             <CardSkeleton />
           </div>
         ) : categories.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
+          <div className="rounded-2xl border border-dashed border-[#C9C3B8] bg-white p-10 text-center text-sm text-[#5C6762]">
             Active waste categories will appear here once the backend is connected.
           </div>
         ) : (
@@ -229,42 +268,42 @@ export default function HomePage() {
             {categories.slice(0, 6).map((cat, i) => (
               <motion.div
                 key={cat._id}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="flex flex-col rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-md transition"
+                transition={{ delay: i * 0.04 }}
+                className="group flex flex-col rounded-2xl border border-[#DDD8CE] bg-white overflow-hidden hover:border-[#133A2A] transition"
               >
-                <div className="h-48 w-full overflow-hidden bg-slate-100">
+                <div className="relative h-48 w-full overflow-hidden bg-[#EAE6DC]">
                   <img
                     src={cat.image}
                     alt={cat.name}
-                    className="h-full w-full object-cover hover:scale-105 transition duration-300"
+                    className="h-full w-full object-cover group-hover:scale-103 transition duration-300"
                   />
+                  <span className="absolute top-3 right-3 rounded-lg bg-[#111C18]/90 px-2.5 py-1 font-mono text-xs font-bold text-[#F5F2EB]">
+                    ৳{cat.pricePerKg}/kg
+                  </span>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-bold text-slate-900">{cat.name}</h3>
-                    <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                      ৳{cat.pricePerKg}/kg
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-slate-600 line-clamp-2 flex-1">
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-lg font-bold text-[#111C18]">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#4A5550] line-clamp-2 flex-1">
                     {cat.description}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="mt-5 pt-3.5 border-t border-[#ECE8DF] flex items-center justify-between">
                     <Link
                       href={`/waste-categories?selected=${cat.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-700"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#133A2A] hover:text-[#C4552D] transition"
                     >
-                      Learn More
-                      <ArrowRight className="h-4 w-4" />
+                      Material Details
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <Link
                       href={pickupHref}
-                      className="text-xs font-semibold text-slate-600 hover:text-emerald-700"
+                      className="text-xs font-semibold text-[#5C6762] hover:text-[#111C18] transition"
                     >
-                      Request Pickup
+                      Schedule →
                     </Link>
                   </div>
                 </div>
@@ -274,34 +313,46 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Section 3: Why Choose Us */}
-      <section className="bg-slate-50 py-20 border-y border-slate-200/70">
+      {/* Section 3: How It Works — Deep Pine Horizontal Rail */}
+      <section className="bg-[#133A2A] text-[#F5F2EB] py-20 border-y border-[#0E2B1F]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-              Why DhakaClean
-            </span>
-            <h2 className="text-3xl font-bold text-slate-900 mt-1">
-              Built for Modern Dhaka Households &amp; Businesses
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b border-white/15">
+            <div>
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#E38B67]">
+                5-Step Workflow
+              </span>
+              <h2 className="text-3xl font-bold tracking-tight mt-1.5">
+                How DhakaClean Works
+              </h2>
+            </div>
+            <p className="text-sm text-[#B8CEC4] max-w-md">
+              From doorstep scheduling to verified weighing and certified
+              recovery—every step is tracked.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {benefits.map((item) => {
-              const Icon = item.icon;
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-white/15 pt-8">
+            {steps.map((s) => {
+              const Icon = s.icon;
               return (
                 <div
-                  key={item.title}
-                  className="rounded-2xl bg-white p-6 border border-slate-200/70 shadow-sm flex flex-col"
+                  key={s.step}
+                  className="py-5 sm:py-0 sm:px-5 first:pl-0 last:pr-0 flex flex-col justify-between gap-4"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 mb-4">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[#E38B67] tracking-wider">
+                      STEP {s.step}
+                    </span>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-[#F5F2EB]">
+                      <Icon className="h-4 w-4" />
+                    </div>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <div>
+                    <h3 className="text-base font-bold text-white">{s.title}</h3>
+                    <p className="mt-1.5 text-xs text-[#B8CEC4] leading-relaxed">
+                      {s.desc}
+                    </p>
+                  </div>
                 </div>
               );
             })}
@@ -309,138 +360,158 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: How It Works */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-            5-Step Process
-          </span>
-          <h2 className="text-3xl font-bold text-slate-900 mt-1">
-            How DhakaClean Works
-          </h2>
-        </div>
+      {/* Section 4: Why DhakaClean + Recycling Awareness (Asymmetric Split) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 border-b border-[#DDD8CE]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Sticky Column: Recycling Awareness */}
+          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+            <div>
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C4552D]">
+                Why DhakaClean
+              </span>
+              <h2 className="text-3xl font-bold tracking-tight text-[#111C18] mt-1.5 leading-tight">
+                Built for Modern Dhaka Households &amp; Businesses
+              </h2>
+              <p className="mt-3 text-sm text-[#4A5550] leading-relaxed">
+                Dhaka generates over 6,500 tons of solid waste daily. Separating
+                dry plastics, paper, metal, and e-waste at home keeps Matuail
+                and Aminbazar cleaner and gives materials a second life.
+              </p>
+            </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-          {steps.map((s) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={s.step}
-                className="relative rounded-2xl border border-emerald-100 bg-emerald-50/30 p-5 flex flex-col"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <div className="rounded-2xl border border-[#DDD8CE] bg-white p-3">
+              <div className="overflow-hidden rounded-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1000&q=80"
+                  alt="Sorting recyclables responsibly"
+                  className="h-56 w-full object-cover"
+                />
+              </div>
+              <ul className="mt-4 space-y-2.5 px-2 pb-2 text-xs text-[#33403A]">
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#133A2A] shrink-0" />
+                  Rinse PET bottles &amp; food containers before bagging
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#133A2A] shrink-0" />
+                  Keep cardboard &amp; office paper dry for 100% pulp recovery
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#133A2A] shrink-0" />
+                  Never mix batteries or e-waste with organic kitchen waste
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Column: Stacked Editorial Rows */}
+          <div className="lg:col-span-7 rounded-2xl border border-[#DDD8CE] bg-white divide-y divide-[#ECE8DF]">
+            {benefits.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="p-6 sm:p-7 flex items-start gap-5 hover:bg-[#FAF9F6] transition"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DDD8CE] bg-[#F5F2EB] text-[#133A2A]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-xl font-extrabold text-emerald-200">
-                    {s.step}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-xs font-bold text-[#C4552D]">
+                        {item.num}
+                      </span>
+                      <h3 className="text-base font-bold text-[#111C18]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1.5 text-sm text-[#4A5550] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Dhaka Service Coverage Directory */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-4 space-y-3">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C4552D]">
+              Dhaka Coverage
+            </span>
+            <h2 className="text-3xl font-bold tracking-tight text-[#111C18]">
+              Active Service Areas
+            </h2>
+            <p className="text-sm text-[#4A5550] leading-relaxed">
+              Our collection fleet operates daily across major Dhaka North
+              (DNCC) and Dhaka South (DSCC) neighborhoods.
+            </p>
+            <div className="pt-2">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-[#DDD8CE] bg-white px-3 py-1.5 font-mono text-xs font-semibold text-[#133A2A]">
+                <MapPin className="h-3.5 w-3.5 text-[#C4552D]" />
+                {areas.length || stats.activeAreas} Active Zones
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {areas.map((area) => (
+              <div
+                key={area._id}
+                className="rounded-xl border border-[#DDD8CE] bg-white p-4 hover:border-[#133A2A] transition flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-[#111C18]">{area.name}</h3>
+                  <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#F5F2EB] text-[#133A2A] border border-[#DDD8CE]">
+                    {area.city}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-slate-900">{s.title}</h3>
-                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                  {s.desc}
+                <p className="mt-1.5 text-xs text-[#5C6762] leading-relaxed">
+                  {area.description}
                 </p>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Section 5: Recycling Awareness */}
-      <section className="bg-emerald-950 text-white py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-5">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-              Recycling Awareness
-            </span>
-            <h2 className="text-3xl font-bold leading-snug">
-              Every Kilogram Sorted Keeps Dhaka&apos;s Landfills Cleaner
-            </h2>
-            <p className="text-sm sm:text-base text-emerald-100/85 leading-relaxed">
-              Dhaka generates over 6,500 tons of solid waste daily. Separating dry
-              plastics, paper, metal, and e-waste at home prevents toxic leachate
-              around Matuail and Aminbazar and gives materials a second life.
-            </p>
-            <ul className="space-y-3 text-sm text-emerald-100">
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
-                Rinse PET bottles &amp; food containers before bagging
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
-                Keep cardboard &amp; office paper dry for 100% pulp recovery
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
-                Never mix batteries or e-waste with organic kitchen waste
-              </li>
-            </ul>
-          </div>
-          <div className="overflow-hidden rounded-3xl border border-emerald-800 shadow-2xl">
-            <img
-              src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1000&q=80"
-              alt="Sorting recyclables responsibly"
-              className="h-80 w-full object-cover"
-            />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Section 6A: Dhaka Service Coverage */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-            Dhaka Coverage
-          </span>
-          <h2 className="text-3xl font-bold text-slate-900 mt-1">
-            Active Service Areas in Dhaka
-          </h2>
-          <p className="text-sm text-slate-600 mt-2">
-            Our collection fleet operates daily across major Dhaka North and
-            Dhaka South neighborhoods.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {areas.map((area) => (
-            <div
-              key={area._id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-emerald-300 transition"
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-slate-900">{area.name}</h3>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
-                  {area.city}
-                </span>
-              </div>
-              <p className="mt-2 text-xs text-slate-500">{area.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 6B: Circular Impact & CTA */}
+      {/* Section 6: Grounded Editorial CTA */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl shadow-emerald-900/10">
-          <div className="space-y-3 max-w-xl">
-            <h2 className="text-2xl sm:text-3xl font-bold">
+        <div className="rounded-2xl border-2 border-[#133A2A] bg-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="space-y-2.5 max-w-xl">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C4552D]">
+              Start Recycling Today
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111C18]">
               Ready to Schedule Your First Dhaka Pickup?
             </h2>
-            <p className="text-sm sm:text-base text-emerald-50">
-              Total Verified Collected: {stats.totalCollectedKg} kg • Total Recycled:{" "}
-              {stats.totalRecycledKg} kg across our Dhaka recovery network.
+            <p className="text-sm text-[#4A5550]">
+              Total Verified Collected:{" "}
+              <span className="font-mono font-semibold text-[#133A2A]">
+                {stats.totalCollectedKg} kg
+              </span>{" "}
+              • Total Recycled:{" "}
+              <span className="font-mono font-semibold text-[#C4552D]">
+                {stats.totalRecycledKg} kg
+              </span>{" "}
+              across our Dhaka recovery network.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href={pickupHref}
-              className="rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 px-6 py-3.5 text-sm font-bold shadow-sm transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#133A2A] hover:bg-[#0E2B1F] text-[#F5F2EB] px-6 py-3.5 text-sm font-semibold transition"
             >
               Request Pickup Now
+              <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/waste-categories"
-              className="rounded-xl border border-white/40 bg-emerald-700/40 hover:bg-emerald-700/60 text-white px-6 py-3.5 text-sm font-semibold transition"
+              className="rounded-xl border border-[#C9C3B8] hover:border-[#133A2A] bg-[#F5F2EB] text-[#111C18] px-6 py-3.5 text-sm font-semibold transition"
             >
               View Pricing
             </Link>

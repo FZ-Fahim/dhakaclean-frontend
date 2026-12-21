@@ -45,19 +45,19 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#DDD8CE] bg-[#F5F2EB]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 group-hover:bg-emerald-700 transition">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#133A2A] text-[#F5F2EB] group-hover:bg-[#0E2B1F] transition">
             <Recycle className="h-5 w-5" />
           </div>
           <div className="leading-tight">
-            <span className="text-lg font-bold tracking-tight text-slate-900">
-              Dhaka<span className="text-emerald-600">Clean</span>
+            <span className="text-lg font-bold tracking-tight text-[#111C18]">
+              Dhaka<span className="text-[#133A2A]">Clean</span>
             </span>
-            <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
-              Smart Recycling
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#C4552D]">
+              Civic Recovery
             </span>
           </div>
         </Link>
@@ -72,8 +72,8 @@ export function Navbar() {
                 href={link.href}
                 className={`px-3.5 py-2 rounded-lg text-sm font-medium transition ${
                   active
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "text-slate-600 hover:text-emerald-700 hover:bg-slate-50"
+                    ? "bg-[#133A2A] text-[#F5F2EB]"
+                    : "text-[#4A5550] hover:text-[#111C18] hover:bg-white/70"
                 }`}
               >
                 {link.label}
@@ -90,7 +90,7 @@ export function Navbar() {
             <>
               <Link
                 href={dashboardHref}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-sm font-semibold transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#133A2A]/10 text-[#133A2A] hover:bg-[#133A2A]/15 text-sm font-semibold transition"
               >
                 <LayoutDashboard className="h-4 w-4" />
                 Dashboard
@@ -100,20 +100,20 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setDropdownOpen((o) => !o)}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+                  className="flex items-center gap-2 rounded-xl border border-[#DDD8CE] bg-white px-3 py-1.5 text-sm font-medium text-[#111C18] hover:border-[#133A2A] transition"
                 >
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white uppercase">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#133A2A] text-xs font-bold text-[#F5F2EB] uppercase">
                     {user.name?.charAt(0) || "U"}
                   </div>
                   <div className="text-left max-w-[120px] truncate">
-                    <p className="text-xs font-semibold text-slate-800 truncate">
+                    <p className="text-xs font-semibold text-[#111C18] truncate">
                       {user.name}
                     </p>
-                    <p className="text-[10px] capitalize text-emerald-600 font-medium">
+                    <p className="text-[10px] capitalize text-[#C4552D] font-semibold">
                       {userRole || "customer"}
                     </p>
                   </div>
-                  <ChevronDown className="h-4 w-4 text-slate-400" />
+                  <ChevronDown className="h-4 w-4 text-[#5C6762]" />
                 </button>
 
                 {dropdownOpen && (
@@ -145,13 +145,13 @@ export function Navbar() {
             <>
               <Link
                 href="/login"
-                className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-emerald-700 hover:bg-slate-50 transition"
+                className="px-4 py-2 rounded-xl text-sm font-semibold text-[#4A5550] hover:text-[#111C18] hover:bg-white/70 transition"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shadow-emerald-600/20 transition"
+                className="px-4 py-2 rounded-xl bg-[#133A2A] hover:bg-[#0E2B1F] text-[#F5F2EB] text-sm font-semibold transition"
               >
                 Register
               </Link>
