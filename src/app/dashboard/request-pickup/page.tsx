@@ -86,6 +86,7 @@ export default function RequestPickupPage() {
     );
   };
 
+  const MIN_ORDER_AMOUNT = 75;
   const estimatedTotal = selectedItems.reduce(
     (sum, item) => sum + item.estimatedWeight * item.category.pricePerKg,
     0
@@ -94,6 +95,12 @@ export default function RequestPickupPage() {
   const selectedAreaObj = areas.find((a) => a._id === serviceAreaId);
 
   const handleSubmit = async () => {
+    if (estimatedTotal <= MIN_ORDER_AMOUNT) {
+      toast.error(
+        `Order total must be above ৳${MIN_ORDER_AMOUNT} to place a pickup request.`
+      );
+      return;
+    }
     setSubmitting(true);
     try {
       const payload = {
@@ -133,7 +140,11 @@ export default function RequestPickupPage() {
 
   const canNextStep = () => {
     if (step === 1) return selectedItems.length > 0;
-    if (step === 2) return selectedItems.every((i) => i.estimatedWeight >= 0.5);
+    if (step === 2)
+      return (
+        selectedItems.every((i) => i.estimatedWeight >= 0.5) &&
+        estimatedTotal > MIN_ORDER_AMOUNT
+      );
     if (step === 3)
       return Boolean(serviceAreaId && pickupAddress.trim().length >= 5 && preferredDate);
     return true;
@@ -294,6 +305,25 @@ export default function RequestPickupPage() {
                   />
                 </div>
               ))}
+              <div
+                className={`rounded-xl px-4 py-3 border text-sm flex items-center justify-between ${
+                  estimatedTotal > MIN_ORDER_AMOUNT
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                    : "bg-amber-50 border-amber-200 text-amber-900"
+                }`}
+              >
+                <div>
+                  <p className="font-semibold">
+                    Estimated Order Total: ৳{estimatedTotal.toFixed(2)}
+                  </p>
+                  {estimatedTotal <= MIN_ORDER_AMOUNT && (
+                    <p className="text-xs mt-0.5">
+                      Order total must be above ৳{MIN_ORDER_AMOUNT} to proceed.
+                      Please add more items or increase weight.
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
           ) : step === 3 ? (
             <div className="space-y-4">
