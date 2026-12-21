@@ -129,7 +129,7 @@ export default function AdminRequestsPage() {
                 setPage(1);
               }}
               placeholder="Search request #, customer, or Dhaka area..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-sm"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900"
             />
           </div>
 
@@ -139,7 +139,7 @@ export default function AdminRequestsPage() {
               setStatus(e.target.value);
               setPage(1);
             }}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900"
           >
             <option value="ALL">All Statuses</option>
             <option value="REQUESTED">Requested</option>
@@ -159,7 +159,7 @@ export default function AdminRequestsPage() {
               setPaymentStatus(e.target.value);
               setPage(1);
             }}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900"
           >
             <option value="ALL">All Payments</option>
             <option value="UNPAID">Unpaid</option>
@@ -171,7 +171,7 @@ export default function AdminRequestsPage() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -221,7 +221,7 @@ export default function AdminRequestsPage() {
                             <span className="text-amber-600 font-semibold">Unassigned</span>
                           )}
                         </td>
-                        <td className="px-4 py-3.5 font-semibold">
+                        <td className="px-4 py-3.5 font-semibold text-slate-900">
                           {r.finalFee > 0 ? formatBDT(r.finalFee) : formatBDT(r.estimatedFee)}
                         </td>
                         <td className="px-4 py-3.5">
@@ -278,18 +278,18 @@ export default function AdminRequestsPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40 bg-white"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 bg-white transition"
             >
               Prev
             </button>
-            <span className="text-xs text-slate-600">
+            <span className="text-xs font-medium text-slate-600">
               Page {page} of {totalPages}
             </span>
             <button
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold disabled:opacity-40 bg-white"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 bg-white transition"
             >
               Next
             </button>
@@ -299,26 +299,30 @@ export default function AdminRequestsPage() {
 
       {/* Approve & Assign Modal */}
       {assignReq && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-bold text-slate-900">
                 Assign Operator — {assignReq.requestNumber}
               </h3>
-              <button type="button" onClick={() => setAssignReq(null)}>
-                <X className="h-5 w-5 text-slate-400" />
+              <button
+                type="button"
+                onClick={() => setAssignReq(null)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+              >
+                <X className="h-5 w-5" />
               </button>
             </div>
             <form onSubmit={handleApproveAssign} className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Select Active Dhaka Operator
                 </label>
                 <select
                   required
                   value={selectedOperatorId}
                   onChange={(e) => setSelectedOperatorId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 bg-white"
                 >
                   {operators.length === 0 ? (
                     <option value="">No active operators available</option>
@@ -331,18 +335,18 @@ export default function AdminRequestsPage() {
                   )}
                 </select>
               </div>
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setAssignReq(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm"
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || !selectedOperatorId}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold disabled:opacity-60 transition"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Confirm Assignment
@@ -355,19 +359,23 @@ export default function AdminRequestsPage() {
 
       {/* Reject Modal */}
       {rejectReq && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-bold text-slate-900">
                 Reject Request — {rejectReq.requestNumber}
               </h3>
-              <button type="button" onClick={() => setRejectReq(null)}>
-                <X className="h-5 w-5 text-slate-400" />
+              <button
+                type="button"
+                onClick={() => setRejectReq(null)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+              >
+                <X className="h-5 w-5" />
               </button>
             </div>
             <form onSubmit={handleReject} className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Rejection Reason
                 </label>
                 <textarea
@@ -376,21 +384,21 @@ export default function AdminRequestsPage() {
                   value={rejectionReason}
                   onChange={(e) => setRejectionReason(e.target.value)}
                   placeholder="Explain why this pickup request cannot be fulfilled..."
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 bg-white"
                 />
               </div>
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setRejectReq(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm"
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold disabled:opacity-60 transition"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Reject Request
@@ -403,34 +411,45 @@ export default function AdminRequestsPage() {
 
       {/* View Details Modal */}
       {detailReq && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-bold text-slate-900">{detailReq.requestNumber}</h3>
-              <button type="button" onClick={() => setDetailReq(null)}>
-                <X className="h-5 w-5 text-slate-400" />
+              <button
+                type="button"
+                onClick={() => setDetailReq(null)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+              >
+                <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="text-sm space-y-1.5">
+            <div className="text-sm text-slate-700 space-y-2">
               <p>
-                <strong>Customer:</strong> {detailReq.customerName} ({detailReq.customerPhone})
+                <strong className="font-semibold text-slate-900">Customer:</strong>{" "}
+                {detailReq.customerName} ({detailReq.customerPhone})
               </p>
               <p>
-                <strong>Address:</strong> {detailReq.pickupAddress}, {detailReq.areaName}
+                <strong className="font-semibold text-slate-900">Address:</strong>{" "}
+                {detailReq.pickupAddress}, {detailReq.areaName}
               </p>
               <p>
-                <strong>Preferred:</strong>{" "}
+                <strong className="font-semibold text-slate-900">Preferred:</strong>{" "}
                 {new Date(detailReq.preferredDate).toLocaleDateString()} •{" "}
                 {detailReq.preferredTimeSlot}
               </p>
             </div>
             <div className="border-t border-slate-100 pt-3 space-y-2">
-              <p className="text-xs font-bold uppercase text-slate-500">Items</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Items
+              </p>
               {detailReq.items.map((item, idx) => (
-                <div key={idx} className="flex justify-between text-sm">
-                  <span>{item.categoryName}</span>
-                  <span>
-                    Est: {item.estimatedWeight} kg
+                <div
+                  key={idx}
+                  className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-800"
+                >
+                  <span className="font-medium text-slate-900">{item.categoryName}</span>
+                  <span className="text-slate-600">
+                    Est: <strong className="text-slate-900">{item.estimatedWeight} kg</strong>
                     {item.actualWeight > 0 ? ` | Actual: ${item.actualWeight} kg` : ""}
                   </span>
                 </div>

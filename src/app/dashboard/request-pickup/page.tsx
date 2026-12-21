@@ -143,7 +143,7 @@ export default function RequestPickupPage() {
     <DashboardShell role="customer" title="Request Waste Pickup">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Stepper */}
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           {[
             "1. Categories",
             "2. Quantities",
@@ -157,12 +157,12 @@ export default function RequestPickupPage() {
             return (
               <div
                 key={label}
-                className={`rounded-xl px-3 py-2 text-center text-xs font-semibold border ${
+                className={`rounded-xl px-3 py-2.5 text-center text-xs font-semibold border transition ${
                   active
-                    ? "bg-emerald-600 text-white border-emerald-600"
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
                     : done
                     ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                    : "bg-white text-slate-400 border-slate-200"
+                    : "bg-white text-slate-500 border-slate-200"
                 }`}
               >
                 {label}
@@ -379,20 +379,20 @@ export default function RequestPickupPage() {
               <h2 className="text-lg font-bold text-slate-900">
                 Step 4: Review Your Pickup Request
               </h2>
-              <div className="rounded-xl bg-slate-50 p-4 space-y-2 text-sm">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm text-slate-700">
                 <p>
                   <span className="text-slate-500">Dhaka Area:</span>{" "}
-                  <strong>
+                  <strong className="font-semibold text-slate-900">
                     {selectedAreaObj?.name} ({selectedAreaObj?.city})
                   </strong>
                 </p>
                 <p>
                   <span className="text-slate-500">Address:</span>{" "}
-                  <strong>{pickupAddress}</strong>
+                  <strong className="font-semibold text-slate-900">{pickupAddress}</strong>
                 </p>
                 <p>
                   <span className="text-slate-500">Preferred Slot:</span>{" "}
-                  <strong>
+                  <strong className="font-semibold text-slate-900">
                     {preferredDate} • {preferredTimeSlot}
                   </strong>
                 </p>
@@ -460,7 +460,7 @@ export default function RequestPickupPage() {
                 type="button"
                 disabled={step === 1}
                 onClick={() => setStep((s) => s - 1)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Back

@@ -221,7 +221,7 @@ export default function HomePage() {
             <CardSkeleton />
           </div>
         ) : categories.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 p-10 text-center text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
             Active waste categories will appear here once the backend is connected.
           </div>
         ) : (

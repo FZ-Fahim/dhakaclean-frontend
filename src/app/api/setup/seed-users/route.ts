@@ -92,7 +92,11 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("Seed users error:", error);
     return NextResponse.json(
-      { success: false, error: "Failed to seed demo users" },
+      {
+        success: false,
+        error: "Failed to seed demo users",
+        details: error instanceof Error ? error.message : String(error),
+      },
       { status: 500 }
     );
   }

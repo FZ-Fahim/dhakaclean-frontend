@@ -160,7 +160,7 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-slate-100"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition"
                 >
                   <X className="h-5 w-5" />
                 </button>
