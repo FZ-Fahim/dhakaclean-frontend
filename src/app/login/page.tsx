@@ -29,7 +29,6 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -78,11 +77,6 @@ export default function LoginPage() {
       toast.error("Google sign-in failed. Please try again.");
       setIsGoogleLoading(false);
     }
-  };
-
-  const fillDemo = (email: string, password: string) => {
-    setValue("email", email);
-    setValue("password", password);
   };
 
   return (
@@ -195,36 +189,6 @@ export default function LoginPage() {
           )}
           Continue with Google
         </button>
-
-        {/* Quick Demo Credentials */}
-        <div className="mt-6 pt-5 border-t border-slate-100">
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5 text-center">
-            Demo Credentials (Quick Fill)
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemo("customer@dhakaclean.com", "Customer@1234")}
-              className="text-xs py-1.5 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium transition"
-            >
-              Customer
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo("operator@dhakaclean.com", "Operator@1234")}
-              className="text-xs py-1.5 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-medium transition"
-            >
-              Operator
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo("admin@dhakaclean.com", "Admin@1234")}
-              className="text-xs py-1.5 px-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-medium transition"
-            >
-              Admin
-            </button>
-          </div>
-        </div>
 
         <p className="text-center text-sm text-slate-600 mt-6">
           New to DhakaClean?{" "}
